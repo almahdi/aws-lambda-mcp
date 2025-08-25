@@ -1,5 +1,14 @@
 from strands import Agent
+from mcp.client.streamable_http import streamablehttp_client
+from strands import Agent
+from strands.tools.mcp.mcp_client import MCPClient
 
-agent = Agent()
+streamable_http_mcp_client = MCPClient(lambda: streamablehttp_client("https://g2644elsmoe55r7twzxpmjsj240kzdew.lambda-url.us-east-1.on.aws/"))
 
-agent("Hello, world!")
+# Create an agent with MCP tools
+with streamable_http_mcp_client:
+    # Get the tools from the MCP server
+    tools = streamable_http_mcp_client.list_tools_sync()
+    # Create an agent with these tools
+    agent = Agent(tools=tools)
+    print(agent("add the numbers 5 and 10"))
