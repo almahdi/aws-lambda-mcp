@@ -1,4 +1,6 @@
 # cleanup.ps1 - Remove package folder and deployment zip file
+# Copyright (c) 2025 Ali Almahdi - https://www.ali.ac
+# Licensed under the MIT License - see LICENSE file for details
 
 Write-Host "Starting cleanup process..."
 

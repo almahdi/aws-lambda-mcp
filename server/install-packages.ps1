@@ -1,4 +1,6 @@
 # install-packages.ps1
+# Copyright (c) 2025 Ali Almahdi - https://www.ali.ac
+# Licensed under the MIT License - see LICENSE file for details
 
 # Check if 'package' directory exists, create if not
 if (-not (Test-Path -Path "package" -PathType Container)) {

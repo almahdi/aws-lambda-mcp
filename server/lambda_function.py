@@ -1,3 +1,12 @@
+"""
+MCP Server Lambda Function
+Copyright (c) 2025 Ali Almahdi - https://www.ali.ac
+Licensed under the MIT License - see LICENSE file for details
+
+AWS Lambda function implementing Model Context Protocol (MCP) server
+with various tools for AI agent interaction.
+"""
+
 from aws_lambda_powertools.utilities.typing import LambdaContext
 from awslabs.mcp_lambda_handler import MCPLambdaHandler
 

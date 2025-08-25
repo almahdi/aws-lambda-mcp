@@ -117,6 +117,74 @@ The MCP client is an AWS Lambda function that uses an AI agent to interact with 
 
 ## Development
 
+### PowerShell Scripts
+
+The repository includes several PowerShell scripts for managing dependencies, packaging, and deployment:
+
+#### Server Scripts (`server/`)
+
+- **`install-packages.ps1`** - Installs Python dependencies for the MCP server
+  - Downloads `aws-lambda-powertools` and `awslabs.mcp-lambda-handler`
+  - Targets Linux x86_64 platform for Lambda compatibility
+  - Creates dependencies in the `package/` directory
+
+- **`package.ps1`** - Creates deployment package for AWS Lambda
+  - Combines package dependencies with `lambda_function.py`
+  - Creates `deployment-package.zip` ready for Lambda deployment
+  - Includes compression optimization and size reporting
+
+- **`cleanup.ps1`** - Removes build artifacts and temporary files
+  - Deletes the `package/` directory
+  - Removes `deployment-package.zip`
+  - Useful for clean rebuilds
+
+#### Client Scripts (`client/`)
+
+- **`install-packages.ps1`** - Installs Python dependencies for the MCP client
+  - Downloads `aws-lambda-powertools` and `strands-agents`
+  - Targets Linux x86_64 platform for Lambda compatibility
+  - Creates dependencies in the `package/` directory
+
+- **`package.ps1`** - Creates deployment package for AWS Lambda
+  - Combines package dependencies with `lambda_function.py`
+  - Creates `deployment-package.zip` ready for Lambda deployment
+  - Includes compression optimization and size reporting
+
+- **`cleanup.ps1`** - Removes build artifacts and temporary files
+  - Deletes the `package/` directory
+  - Removes `deployment-package.zip`
+  - Useful for clean rebuilds
+
+All scripts include proper copyright headers and MIT license references.
+
+### Lambda Functions
+
+Both Lambda function files include comprehensive documentation and licensing:
+
+#### Server Lambda (`server/lambda_function.py`)
+
+- **Purpose**: Implements MCP server with tool definitions
+- **Tools Available**: 
+  - `hello_mcp()` - Greeting function
+  - `add_numbers()` - Mathematical operations
+  - `roll_dice()` - Random number generation
+  - `echo_message()` - Message echoing
+- **Dependencies**: `aws-lambda-powertools`, `awslabs.mcp-lambda-handler`
+- **Handler**: `lambda_handler(event, context)` - Main entry point
+
+#### Client Lambda (`client/lambda_function.py`)
+
+- **Purpose**: MCP client with AI agent for natural language processing
+- **Features**:
+  - Natural language request processing
+  - MCP tool discovery and execution
+  - Intelligent response generation
+  - Error handling and validation
+- **Dependencies**: `strands-agents`, `mcp`, HTTP streaming client
+- **Handler**: `lambda_handler(event, context)` - Processes user messages
+
+Both Lambda functions include proper copyright headers and MIT license references.
+
 ### Local Testing
 
 Both components can be tested locally:

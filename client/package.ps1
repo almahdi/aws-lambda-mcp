@@ -1,4 +1,6 @@
 # package.ps1 - Compress package folder contents and lambda.py
+# Copyright (c) 2025 Ali Almahdi - https://www.ali.ac
+# Licensed under the MIT License - see LICENSE file for details
 
 # Define the output zip file name
 $outputZip = "deployment-package.zip"

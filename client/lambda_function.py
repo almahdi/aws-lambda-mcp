@@ -1,3 +1,12 @@
+"""
+MCP Client Lambda Function
+Copyright (c) 2025 Ali Almahdi - https://www.ali.ac
+Licensed under the MIT License - see LICENSE file for details
+
+AWS Lambda function implementing MCP client with AI agent
+for natural language processing and tool execution.
+"""
+
 import json
 from strands import Agent
 from mcp.client.streamable_http import streamablehttp_client
